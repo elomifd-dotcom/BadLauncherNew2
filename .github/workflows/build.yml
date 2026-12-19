@@ -22,16 +22,18 @@ jobs:
           ref: v3_openjdk
           submodules: recursive
 
-      - name: Set up Java 17
+      - name: Set up Java 8 and 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: |
+            8
+            17
 
       - name: Build debug APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app_pojavlauncher:assembleDebug
+          ./gradlew --no-daemon -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64 :app_pojavlauncher:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
